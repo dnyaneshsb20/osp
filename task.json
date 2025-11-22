@@ -1,0 +1,176 @@
+{
+  "project": "StockMaster IMS",
+  "description": "Simple Inventory Management System with admin, manager, staff roles",
+  "database": {
+    "tables": [
+      "users",
+      "warehouses",
+      "warehouse_staff",
+      "products",
+      "stock_location",
+      "stock_moves"
+    ],
+    "schema_summary": {
+      "users": ["id", "name", "email", "password", "role", "created_at"],
+      "warehouses": ["id", "name", "location", "created_at"],
+      "warehouse_staff": ["id", "user_id", "warehouse_id", "assigned_at"],
+      "products": ["id", "name", "sku", "category", "unit", "image", "created_by", "created_at"],
+      "stock_location": ["id", "product_id", "warehouse_id", "qty", "updated_at"],
+      "stock_moves": ["id", "type", "product_id", "qty", "from_warehouse", "to_warehouse", "created_by", "notes", "created_at"]
+    }
+  },
+  "folders": {
+    "root": [
+      "db.php",
+      "index.php"
+    ],
+    "auth": [
+      "login.php",
+      "register.php",
+      "logout.php"
+    ],
+    "users": [
+      "list.php",
+      "assign_role.php"
+    ],
+    "warehouses": [
+      "add.php",
+      "list.php",
+      "assign_staff.php"
+    ],
+    "products": [
+      "add.php",
+      "list.php",
+      "edit.php"
+    ],
+    "operations": [
+      "receipts.php",
+      "deliveries.php",
+      "transfers.php",
+      "adjustments.php",
+      "history.php"
+    ],
+    "file_storage": [
+      "product_images/"
+    ]
+  },
+  "pages": {
+    "index.php": {
+      "purpose": "Dashboard showing KPIs",
+      "tasks": [
+        "Show total products",
+        "Show low stock items",
+        "Show pending receipts",
+        "Show pending deliveries",
+        "Show scheduled transfers"
+      ],
+      "tables_used": ["products", "stock_location", "stock_moves"]
+    },
+    "auth/login.php": {
+      "purpose": "User login",
+      "tasks": ["Email/password login", "Set session", "Redirect to dashboard"],
+      "tables_used": ["users"]
+    },
+    "auth/register.php": {
+      "purpose": "Admin adds manager/staff",
+      "tasks": ["Input name/email/password", "Choose role", "Insert user into DB"],
+      "tables_used": ["users"]
+    },
+    "users/list.php": {
+      "purpose": "Show all users",
+      "tasks": ["List users", "Show roles", "Link to assign_role.php"],
+      "tables_used": ["users"]
+    },
+    "users/assign_role.php": {
+      "purpose": "Admin changes roles",
+      "tasks": ["Select user", "Change role", "Save in DB"],
+      "tables_used": ["users"]
+    },
+    "warehouses/add.php": {
+      "purpose": "Add warehouse",
+      "tasks": ["Input name/location", "Insert warehouse"],
+      "tables_used": ["warehouses"]
+    },
+    "warehouses/list.php": {
+      "purpose": "Show warehouses",
+      "tasks": ["List warehouses", "Count staff per warehouse"],
+      "tables_used": ["warehouses", "warehouse_staff"]
+    },
+    "warehouses/assign_staff.php": {
+      "purpose": "Assign staff to warehouse",
+      "tasks": ["Select staff", "Select warehouse", "Insert assignment"],
+      "tables_used": ["warehouse_staff"]
+    },
+    "products/add.php": {
+      "purpose": "Add new product",
+      "tasks": [
+        "Name/SKU/Category/Unit",
+        "Upload image",
+        "Insert into products table",
+        "Optional: Initial stock"
+      ],
+      "tables_used": ["products", "stock_location"]
+    },
+    "products/list.php": {
+      "purpose": "List products",
+      "tasks": ["Show product name/SKU", "Show image", "Show total stock"],
+      "tables_used": ["products", "stock_location"]
+    },
+    "products/edit.php": {
+      "purpose": "Edit product",
+      "tasks": ["Update info", "Optional: update image"],
+      "tables_used": ["products"]
+    },
+    "operations/receipts.php": {
+      "purpose": "Incoming stock",
+      "tasks": ["Select product", "Enter quantity", "Select warehouse", "Insert stock_moves", "Increase stock_location"],
+      "tables_used": ["products", "stock_moves", "stock_location"]
+    },
+    "operations/deliveries.php": {
+      "purpose": "Outgoing stock",
+      "tasks": ["Select product", "Enter quantity", "Select warehouse", "Insert stock_moves", "Decrease stock_location"],
+      "tables_used": ["products", "stock_moves", "stock_location"]
+    },
+    "operations/transfers.php": {
+      "purpose": "Warehouse → Warehouse transfers",
+      "tasks": ["Select from/to warehouse", "Qty", "Insert stock_moves", "Adjust both stock_location rows"],
+      "tables_used": ["stock_moves", "stock_location"]
+    },
+    "operations/adjustments.php": {
+      "purpose": "Stock count mismatch fix",
+      "tasks": ["Select product", "Enter corrected quantity", "Insert stock_moves", "Update stock_location.qty"],
+      "tables_used": ["stock_moves", "stock_location"]
+    },
+    "operations/history.php": {
+      "purpose": "Full stock movement log",
+      "tasks": ["Show receipt/delivery/transfer/adjustment entries"],
+      "tables_used": ["stock_moves", "products", "users", "warehouses"]
+    }
+  },
+  "roles": {
+    "admin": [
+      "Create manager/staff",
+      "Create warehouses",
+      "Assign staff",
+      "Add/edit products",
+      "All stock operations",
+      "View all history"
+    ],
+    "manager": [
+      "Add staff",
+      "Add warehouses",
+      "Add/edit products",
+      "Receipts",
+      "Deliveries",
+      
+      "Adjustments",
+      "View history"
+    ],
+    "staff": [
+      "Transfers",
+      "Counting (adjustments)",
+      "View assigned warehouse stock",
+      "View product list"
+    ]
+  }
+}
